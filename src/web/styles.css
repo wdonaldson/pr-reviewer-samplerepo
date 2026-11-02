@@ -37,3 +37,26 @@ button {
   border: 0;
   border-radius: 0.25rem;
 }
+
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filter-hint {
+  color: #9a9a9a;
+}
+
+.order-link {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.panel {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--muted);
+}
