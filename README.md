@@ -9,6 +9,7 @@ The order service of Contoso: a small HTTP service, the orders screen, the invoi
 | `services/invoicing` | Invoice totals and rendering (C#). |
 | `jobs` | The nightly totals job (Python). |
 | `db/migrations` | The schema, one numbered file per change. |
+| `docs` | How it fits together and how to run it. |
 
 ## Run it
 
@@ -18,3 +19,8 @@ npm test
 ```
 
 The service reads `PORT` and `DATABASE_URL` from the environment. Copy `.env.example` to `.env` for a local run.
+
+## More
+
+- [Architecture](docs/architecture.md)
+- [Runbook](docs/runbook.md), for the people on call
