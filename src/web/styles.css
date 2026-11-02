@@ -1,0 +1,39 @@
+:root {
+  --ink: #1b1f24;
+  --paper: #ffffff;
+  --accent: #0b5cad;
+  --muted: #4a5561;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--muted);
+  text-align: left;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  color: var(--paper);
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.25rem;
+}
