@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api, type OrderView } from './api.js';
+import { OrderFilters, type StatusFilter } from './OrderFilters.js';
 
 function total(order: OrderView): string {
   const cents = order.lines.reduce((sum, l) => sum + l.quantity * l.unitPriceCents, 0);
@@ -9,10 +10,16 @@ function total(order: OrderView): string {
 export function OrdersPage() {
   const [orders, setOrders] = useState<OrderView[]>([]);
   const [message, setMessage] = useState('');
+  const [text, setText] = useState('');
+  const [status, setStatus] = useState<StatusFilter>('all');
+  const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
     void api.orders().then(setOrders, (e: Error) => setMessage(e.message));
   }, []);
+
+  const shown = orders.filter((o) => (status === 'all' || o.status === status) && o.note.toLowerCase().includes(text.toLowerCase()));
+  const open = orders.find((o) => o.id === selected);
 
   const cancel = async (id: string): Promise<void> => {
     try {
@@ -27,6 +34,7 @@ export function OrdersPage() {
   return (
     <main>
       <h1>Your orders</h1>
+      <OrderFilters onChange={(t, s) => { setText(t); setStatus(s); }} />
       <p role="status">{message}</p>
       <table>
         <caption>Orders, newest first</caption>
@@ -39,9 +47,13 @@ export function OrdersPage() {
           </tr>
         </thead>
         <tbody>
-          {orders.map((o) => (
+          {shown.map((o) => (
             <tr key={o.id}>
-              <th scope="row">{o.id}</th>
+              <th scope="row">
+                <span className="order-link" onClick={() => setSelected(o.id)}>
+                  {o.id}
+                </span>
+              </th>
               <td>{o.status}</td>
               <td>{total(o)}</td>
               <td>
@@ -55,6 +67,15 @@ export function OrdersPage() {
           ))}
         </tbody>
       </table>
+      {open === undefined ? null : (
+        <aside aria-label={`Order ${open.id}`} className="panel">
+          <img src="/assets/truck.svg" alt="" />
+          <p>{open.note === '' ? 'No note on this order.' : open.note}</p>
+          <button type="button" aria-label="Close the order panel" onClick={() => setSelected(null)}>
+            ×
+          </button>
+        </aside>
+      )}
     </main>
   );
 }
