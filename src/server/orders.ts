@@ -68,6 +68,13 @@ export async function createOrder(db: Db, user: User, input: NewOrder): Promise<
   return id;
 }
 
+/** Adds one line to an open order of the customer. */
+export async function addLine(db: Db, user: User, id: string, line: OrderLine): Promise<void> {
+  const order = await getOwnedOrder(db, user, id);
+  if (order.status !== 'open') throw new HttpError(409, 'Only an open order can change');
+  await db.execute('INSERT INTO order_lines (order_id, position, sku, quantity, unit_price_cents) VALUES (?, ?, ?, ?, ?)', [id, order.lines.length, line.sku, parseQuantity(line.quantity), line.unitPriceCents]);
+}
+
 export async function cancelOrder(db: Db, user: User, id: string): Promise<void> {
   const order = await getOwnedOrder(db, user, id);
   if (order.status !== 'open') throw new HttpError(409, 'Only an open order can be cancelled');
